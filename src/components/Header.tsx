@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { MessageCircle, MapPin, Menu, X } from 'lucide-react';
+import CartButton from './CartButton';
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -51,6 +52,7 @@ const Header: React.FC = () => {
 
         {/* WhatsApp CTA */}
         <div className="flex items-center gap-4">
+          <CartButton className="bg-white/10 rounded-full p-3" />
           <a 
             href={`https://wa.me/${whatsappNumber}?text=${message}`}
             className="hidden sm:flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white px-6 py-3 rounded-full font-black text-xs transition-transform hover:scale-105"

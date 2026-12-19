@@ -1,22 +1,14 @@
 import React from 'react';
-import { Tag, Utensils} from 'lucide-react';
+import { Tag, Plus } from 'lucide-react';
+import { useCart } from './cartStore';
+import { deals } from './restaurantData';
 
 const AllDeals: React.FC = () => {
-  const whatsappNumber = "923403108477";
+  const { addItem, openCart } = useCart();
 
-  const allDeals = [
-    { id: 1, price: "1800", items: "1 Chicken Tikka, 2 Chicken Roll, 1 Plate Reshmi Kabab, 5 Plain Paratha, 1.5 Ltr Cold Drink", highlight: false },
-    { id: 2, price: "1000", items: "Chicken Tikka, 2 Chicken Roll, 2 Plain Paratha, 1 Ltr Cold Drink", highlight: false },
-    { id: 3, price: "800", items: "1 Chicken Tikka, 2 Chicken Roll, Buddy Pack Drink", highlight: false },
-    { id: 4, price: "1400", items: "2 Zinger Burger, 1 Qtr Broast, 1 Ltr Cold Drink", highlight: true, label: "Customer Favorite" },
-    { id: 5, price: "2500", items: "Full Chicken Handi, 15 Chapati, 1.5 Ltr Cold Drink", highlight: true, label: "Family Feast" },
-    { id: 6, price: "1500", items: "Half Chicken Handi, 10 Chapati, 1 Ltr Cold Drink", highlight: false },
-    { id: 7, price: "1250", items: "3 Small Pizza (Any Flavor), 1 Ltr Cold Drink", highlight: true, label: "Pizza Party" },
-  ];
-
-  const sendOrder = (id: number, price: string) => {
-    const text = encodeURIComponent(`Hi B.M Restaurant! I'd like to order Deal ${id} (Rs. ${price}). Please confirm my order!`);
-    window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+  const addDeal = (id: number, price: number, items: string) => {
+    addItem({ id: `deal-${id}`, name: `Deal ${id}`, unitPrice: price, detail: items });
+    openCart();
   };
 
   return (
@@ -30,11 +22,10 @@ const AllDeals: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {allDeals.map((deal) => (
-            <div 
+          {deals.map((deal) => (
+            <div
               key={deal.id}
-              onClick={() => sendOrder(deal.id, deal.price)}
-              className={`cursor-pointer group relative overflow-hidden rounded-2xl border transition-all duration-500 
+              className={`group relative overflow-hidden rounded-2xl border transition-all duration-500 
                 ${deal.highlight 
                   ? 'md:col-span-2 bg-orange-600 border-orange-400 hover:scale-[1.02]' 
                   : 'bg-zinc-900 border-zinc-800 hover:border-orange-500'}`}
@@ -44,7 +35,7 @@ const AllDeals: React.FC = () => {
                   {deal.label}
                 </div>
               )}
-              
+
               <div className="p-6 flex flex-col h-full">
                 <div className="flex justify-between items-start mb-4">
                   <span className={`text-2xl font-black ${deal.highlight ? 'text-white' : 'text-orange-500'}`}>
@@ -62,14 +53,20 @@ const AllDeals: React.FC = () => {
                     <span className="block text-[10px] uppercase opacity-60">Price</span>
                     <span className="text-2xl font-black">Rs. {deal.price}</span>
                   </div>
-                  <div className={`p-3 rounded-xl transition-transform group-hover:rotate-12 ${deal.highlight ? 'bg-white text-orange-600' : 'bg-orange-600 text-white'}`}>
-                    <Utensils size={18} />
-                  </div>
+                  <button
+                    onClick={() => addDeal(deal.id, deal.price, deal.items)}
+                    aria-label={`Add Deal ${deal.id} to cart`}
+                    className={`flex items-center gap-2 px-4 py-3 rounded-xl font-black text-xs uppercase tracking-widest transition-transform hover:scale-105 ${
+                      deal.highlight ? 'bg-white text-orange-600' : 'bg-orange-600 text-white'
+                    }`}
+                  >
+                    <Plus size={18} /> Add
+                  </button>
                 </div>
               </div>
 
-              {/* Hover Glow Effect */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              {/* Hover Glow Effect (pointer-events-none so it never blocks the Add button) */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
           ))}
         </div>

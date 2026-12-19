@@ -4,19 +4,24 @@ import Header from "./components/Header"
 import Hero from "./components/Hero"
 import Review from "./components/Review"
 import Footer from "./components/Footer"
+import CartDrawer from "./components/CartDrawer"
+import { CartProvider } from "./components/CartContext"
 
 
 function App() {
 
   return (
-    <main>
-      <Header />
-      <Hero />
-      <DealsGrid />
-      <Menu />
-      <Review />
-      <Footer />
-    </main>
+    <CartProvider>
+      <main>
+        <Header />
+        <Hero />
+        <DealsGrid />
+        <Menu />
+        <Review />
+        <Footer />
+        <CartDrawer />
+      </main>
+    </CartProvider>
   )
 }
 
